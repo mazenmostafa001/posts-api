@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: posts-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: posts-api
+  template:
+    metadata:
+      labels:
+        app: posts-api
+    spec:
+      containers:
+      - name: posts-api
+        image: mazenmostafa429/posts-api:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: MONGO_URI
+          value: "mongodb://mongo-0.mongo:27017,mongo-1.mongo:27017,mongo-2.mongo:27017/postsdb?replicaSet=rs0"
+        resources:
+          requests:
+            cpu: "100m"
+          limits:
+            cpu: "500m"
